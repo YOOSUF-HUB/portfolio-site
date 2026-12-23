@@ -4365,6 +4365,13 @@ button.animate-btn::after,
   font-weight: 550;
   letter-spacing: -0.06em;
 }
+/* The name is the page's h1: take the hero typography above, not the base h1 sizes */
+.section-hero-v1 .davies-large h1 {
+  font: inherit;
+  letter-spacing: inherit;
+  text-rendering: inherit;
+  margin: 0;
+}
 .section-hero-v1 .overlay {
   position: absolute;
   bottom: -1px;
@@ -6162,6 +6169,9 @@ button.animate-btn::after,
 }
 .wg-process .title {
   margin-bottom: 24px;
+  /* Card titles are h3 (under the section's h2); keep their original h5 size */
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: clamp(28px, 3.5vw, 40px);
 }
 .wg-process .br-line {
   background-color: var(--white-16);
@@ -7687,91 +7697,10 @@ html.intro-skip .preloader {
   letter-spacing: 0.05em;
 }
 
-.availability-status .availability-meter {
-  position: relative;
-  z-index: 1;
-}
-
-.availability-status .meter-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.availability-status .label-text {
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.7);
-  letter-spacing: 0.02em;
-}
-
-.availability-status .percentage-text {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: -0.02em;
-}
-
-.availability-status .progress-bar {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  overflow: hidden;
-  position: relative;
-}
-
-.availability-status .progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, #22c55e 100%);
-  border-radius: 10px;
-  position: relative;
-  animation: fillProgress 2s ease-in-out forwards;
-  box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.5);
-}
-
-.availability-status .progress-fill::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  animation: progressShine 2s ease-in-out infinite;
-}
-
-@keyframes fillProgress {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes progressShine {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
 @media (max-width: 767px) {
   .availability-status {
     padding: 20px;
     margin-bottom: 30px;
-  }
-  
-  .availability-status .percentage-text {
-    font-size: 16px;
-  }
-  
-  .availability-status .label-text {
-    font-size: 12px;
   }
 }
 
