@@ -39,8 +39,17 @@
             }
         });
 
-        $goTop.on("click", function () {
-            $("html, body").animate({ scrollTop: 0 }, 100);
+        // Floating button and the footer "Back to top" link share one handler.
+        // Smooth by default; instant when the visitor asks for reduced motion
+        // ("instant" also overrides html { scroll-behavior: smooth }).
+        $(document).on("click", "#goTop, .action-go-top", function (e) {
+            e.preventDefault();
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            try {
+                window.scrollTo({ top: 0, left: 0, behavior: reduce ? "instant" : "smooth" });
+            } catch (err) {
+                window.scrollTo(0, 0);
+            }
         });
     };
     /* Infinite Slide 
