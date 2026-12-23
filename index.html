@@ -7,6 +7,24 @@
 
 <head>
     <meta charset="utf-8">
+    <!-- Intro video: play on a fresh visit or a reload; skip when the visitor
+         comes back to the homepage from another page of this site (link or
+         browser Back). Runs before first paint so a skipped intro never flashes. -->
+    <script>
+        (function () {
+            try {
+                var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+                var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? "back_forward" : "navigate");
+                var internal = false;
+                if (document.referrer) {
+                    try { internal = new URL(document.referrer).origin === location.origin; } catch (e) {}
+                }
+                if (type === "back_forward" || (type === "navigate" && internal)) {
+                    document.documentElement.classList.add("intro-skip");
+                }
+            } catch (e) {}
+        })();
+    </script>
     <title>Yoosuf Ahamed | AI Engineer & Developer</title>
     <meta name="author" content="Yoosuf Ahamed">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -103,37 +121,14 @@
     </button>
     <!-- /Scroll Top -->
 
-    <!-- Preload -->
-    <div class="preloader overflow-hidden">
-        <div class="site-name"><span>YOOSUF</span></div>
-        <div class="preloader-gutters">
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-            <div class="bar">
-                <div class="inner-bar"></div>
-            </div>
-        </div>
+    <!-- Intro: liquid-glass logo video, played once on entry (gsapAnimation.js → loader) -->
+    <div class="preloader" aria-hidden="true">
+        <video class="preloader__video" src="assets/video/liquid-glass-logo-16x9-1920x1080-60fps.mp4"
+            autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+        <button type="button" class="preloader__skip" tabindex="-1">Skip intro</button>
     </div>
-    <!-- /Preload -->
+    <noscript><style>.preloader { display: none; }</style></noscript>
+    <!-- /Intro -->
 
     <main id="wrapper">
         <!-- Header -->

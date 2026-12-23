@@ -293,73 +293,63 @@
         }
     };
 
+    /* Intro video. Plays the liquid-glass logo clip once, then fades
+       into the site. Ends early on click / key press / swipe, and never
+       blocks the page: if autoplay is refused, the clip fails to load,
+       or the visitor prefers reduced motion, the site appears at once.
+       Entrance animations (runAnimations) and the hero network both
+       wait for .preloader to be removed. */
     var loader = function () {
-        if ($(".preloader").length) {
-            var innerBars = document.querySelectorAll(".inner-bar");
-            var increment = 0;
-
-            function animateBars() {
-                for (var i = 0; i < 2; i++) {
-                    var randomWidth = Math.floor(Math.random() * 101);
-                    gsap.to(innerBars[i + increment], {
-                        width: randomWidth + "%",
-                        duration: 0.3,
-                        ease: "none",
-                    });
-                }
-
-                gsap.delayedCall(0.3, function () {
-                    for (var i = 0; i < 2; i++) {
-                        gsap.to(innerBars[i + increment], {
-                            width: "100%",
-                            duration: 0.3,
-                            ease: "none",
-                        });
-                    }
-
-                    increment += 2;
-
-                    if (increment < innerBars.length) {
-                        animateBars();
-                    } else {
-                        var preloaderTL = gsap.timeline({
-                            onComplete: () => {
-                                $(".preloader").remove();
-                                runAnimations();
-                            },
-                        });
-
-                        preloaderTL.to(".preloader", {
-                            "--preloader-clip": "100%",
-                            duration: 0.3,
-                            ease: "none",
-                        });
-                    }
-                });
-            }
-
-            // Start the exit once, however we get here. This runs inside jQuery's
-            // ready handler, which is async: on fast or cached loads (common on
-            // phones) the window "load" event has already fired by now, so a
-            // plain load listener would never run and the preloader would stay
-            // up forever. A safety timer also covers a resource that never
-            // finishes loading.
-            var started = false;
-            var startExit = function () {
-                if (started) return;
-                started = true;
-                animateBars();
-            };
-
-            if (document.readyState === "complete") {
-                startExit();
-            } else {
-                $(window).on("load", startExit);
-                setTimeout(startExit, 6000);
-            }
-        } else {
+        var intro = document.querySelector(".preloader");
+        if (!intro) {
             runAnimations();
+            return;
         }
+
+        var video = intro.querySelector("video");
+        var root = document.documentElement;
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var done = false;
+
+        var finish = function (instant) {
+            if (done) return;
+            done = true;
+            document.removeEventListener("keydown", onKey);
+            var remove = function () {
+                if (video) {
+                    try { video.pause(); } catch (e) {}
+                    video.removeAttribute("src");
+                    video.load();
+                }
+                intro.remove();
+                root.classList.remove("intro-playing");
+                runAnimations();
+            };
+            if (instant) return remove();
+            intro.classList.add("is-leaving");
+            setTimeout(remove, 700); // matches the CSS opacity transition
+        };
+        var onKey = function () { finish(false); };
+
+        var skipIntro = root.classList.contains("intro-skip");
+        if (reduceMotion || skipIntro || !video) return finish(true);
+
+        root.classList.add("intro-playing");
+        intro.addEventListener("click", function () { finish(false); });
+        intro.addEventListener("touchend", function () { finish(false); }, { passive: true });
+        document.addEventListener("keydown", onKey);
+
+        video.addEventListener("ended", function () { finish(false); });
+        video.addEventListener("error", function () { finish(true); });
+        if (video.ended) return finish(false);
+
+        // the autoplay attribute has normally started it already; if the
+        // browser refuses (e.g. data saver / low-power mode), skip the intro
+        var p = video.play();
+        if (p && typeof p.catch === "function") p.catch(function () { finish(true); });
+
+        // safety net: a stalled network must never trap the visitor
+        setTimeout(function () { finish(false); }, 9000);
     };
 
     var mouseHover = () => {
