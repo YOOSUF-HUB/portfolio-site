@@ -7626,6 +7626,10 @@ html.intro-skip .preloader {
   align-items: center;
   margin-bottom: 20px;
 }
+/* No meter below the header any more: don't leave its gap inside the card */
+.availability-status .status-header:last-child {
+  margin-bottom: 0;
+}
 
 .availability-status .status-badge {
   display: flex;
