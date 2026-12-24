@@ -357,6 +357,7 @@ function page({ title, description, canonical, ogType = "website", image, imageA
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
     <link rel="stylesheet" href="/assets/icon/icomoon/style.css">
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/vendor/lenis-1.3.32/lenis.css">
     <link rel="stylesheet" href="/assets/css/styles.css">
     <link rel="stylesheet" href="/assets/css/custom-logo.css">
     <link rel="stylesheet" href="/assets/css/projects.css">
@@ -385,6 +386,8 @@ ${main}
     ${C.menu}
     <script src="/assets/js/jquery.min.js"></script>
     <script src="/assets/js/infinityslide.js"></script>
+    <script src="/assets/vendor/lenis-1.3.32/lenis.min.js"></script>
+    <script src="/assets/js/smooth-scroll.js"></script>
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/night-sky.js"></script>
 ${scripts.map((s) => `    <script src="${s}"></script>`).join("\n")}

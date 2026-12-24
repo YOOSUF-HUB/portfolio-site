@@ -103,7 +103,7 @@
 }
 
 /* "SINCE 2020" label — smaller and tracked like the section captions */
-.tech-stack-python .tech_text h6 {
+.tech-stack-python .tech_text .tech-since {
     margin-top: 10px;
 
     font-size: 13px;
@@ -113,7 +113,7 @@
 }
 
 @media (max-width: 575px) {
-    .tech-stack-python .tech_text h6 {
+    .tech-stack-python .tech_text .tech-since {
         margin-top: 4px;
 
         font-size: 10px;

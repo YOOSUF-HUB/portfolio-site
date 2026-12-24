@@ -333,6 +333,10 @@
     height: auto;
 
     overflow: visible;
+
+    /* Decorative only. Its glyphs overflow the SVG box and sat on top of
+       the "Back to top" link below, swallowing clicks on desktop. */
+    pointer-events: none;
 }
 
 .footer-wordmark .wm-text {

@@ -142,11 +142,6 @@ body::-webkit-scrollbar-thumb,
     box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
 }
 
-.availability-status .progress-fill {
-    background: linear-gradient(90deg, var(--mono-grey-400) 0%, var(--mono-white) 100%);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
-}
-
 /* Template card / plan tints that were green or navy */
 .section-certifications .certification-card {
     background: rgba(12, 12, 12, 0.5);
