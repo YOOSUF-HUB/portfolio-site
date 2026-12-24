@@ -8,7 +8,8 @@
    · Pages without GSAP: Lenis runs its own RAF (autoRaf), which
      only ticks while a scroll is animating.
    · Touch stays native (syncTouch: false). Keyboard stays native.
-   · prefers-reduced-motion: Lenis stops smoothing and jumps.
+   · prefers-reduced-motion: wheel is left native and programmatic
+     scrolls (links, Back to top) jump instead of gliding.
    · While the intro, mobile menu, credential viewer or journal
      lightbox locks the page, Lenis is stopped so the page behind
      cannot move; those overlays keep their own native scrolling.
@@ -32,12 +33,17 @@
     // Overlays that scroll on their own: let wheel/touch inside them stay native
     var NATIVE = ".offcanvas-menu, .crv, .jn-lb, .modal, .nice-select .list";
 
+    // respectReducedMotion alone still eases wheel input over a few frames
+    // (lerp 1 ≈ 100ms), so with reduced motion the wheel is left fully native.
+    var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var reduced = function () { return !!(reduceMQ && reduceMQ.matches); };
+
     var lenis;
     try {
         lenis = new window.Lenis({
             autoRaf: !withGsap,
             lerp: 0.1,
-            smoothWheel: true,
+            smoothWheel: !reduced(),
             wheelMultiplier: 1,
             touchMultiplier: 1,
             syncTouch: false,
@@ -54,6 +60,12 @@
     }
 
     window.siteLenis = lenis;
+
+    if (reduceMQ && reduceMQ.addEventListener) {
+        reduceMQ.addEventListener("change", function () {
+            lenis.options.smoothWheel = !reduced();
+        });
+    }
 
     /* ---- GSAP: one loop, ScrollTrigger kept in sync ---- */
     if (withGsap) {
