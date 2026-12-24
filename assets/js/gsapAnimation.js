@@ -704,6 +704,11 @@
         const hash = window.location.hash;
         if (hash && $(hash).length) {
             setTimeout(() => {
+                // Route through Lenis when it runs, so one system owns the scroll
+                if (window.siteLenis) {
+                    window.siteLenis.scrollTo(hash);
+                    return;
+                }
                 gsap.to(window, {
                     duration: 1,
                     scrollTo: hash,

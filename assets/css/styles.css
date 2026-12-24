@@ -237,6 +237,14 @@ html {
   margin-right: 0 !important;
   scroll-behavior: smooth;
 }
+/* Wheel/anchor smoothing comes from Lenis (assets/js/smooth-scroll.js), which
+   writes positions instantly, so this only affects native scrolls. Honour
+   reduced motion for those too. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 * {
   margin: 0;
